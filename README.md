@@ -1,4 +1,4 @@
-# VectorDB — Build a Vector Database from Scratch in C++
+# EmbedLab — Build a Vector Database from Scratch in C++
 
 A fully working **Vector Database** built from scratch in C++ with a web UI.  
 Implements **HNSW**, **KD-Tree**, and **Brute Force** search algorithms side-by-side, plus a **RAG pipeline** powered by a local LLM via Ollama.
@@ -131,8 +131,8 @@ You should see both models listed.
 Open **PowerShell** and run:
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/VectorDB.git
-cd VectorDB
+git clone https://github.com/YOUR_USERNAME/EmbedLab.git
+cd EmbedLab
 ```
 
 *(Replace `YOUR_USERNAME` with the actual GitHub username)*
@@ -141,7 +141,7 @@ cd VectorDB
 
 ### Step 5 — Compile the C++ Server
 
-Inside the `VectorDB` folder, run:
+Inside the `EmbedLab` folder, run:
 
 ```powershell
 g++ -std=c++17 -O2 main.cpp -o db -lws2_32
@@ -164,14 +164,14 @@ ollama serve
 ```
 *(If Ollama is already in the system tray, skip this)*
 
-**Terminal 2** — Start the VectorDB server:
+**Terminal 2** — Start the EmbedLab server:
 ```powershell
 ./db
 ```
 
 You should see:
 ```
-=== VectorDB Engine ===
+=== EmbedLab Engine ===
 http://localhost:8080
 20 demo vectors | 16 dims | HNSW+KD-Tree+BruteForce
 Ollama: ONLINE
@@ -270,7 +270,7 @@ curl -X POST http://localhost:8080/doc/ask `
 ## Project Structure
 
 ```
-VectorDB/
+EmbedLab/
 ├── main.cpp        ← C++ backend (HNSW, KD-Tree, BruteForce, REST API, RAG)
 ├── httplib.h       ← Single-header HTTP server library (cpp-httplib)
 ├── index.html      ← Frontend (PCA scatter plot, chat UI, benchmark)
@@ -284,7 +284,7 @@ BruteForce          O(N·d)      Exact, baseline
 KDTree              O(log N)    Exact, axis-aligned partitioning
 HNSW                O(log N)    Approximate, multilayer small-world graph
 
-VectorDB            Unified interface over all 3 (16D demo vectors)
+EmbedLab            Unified interface over all 3 (16D demo vectors)
 DocumentDB          HNSW-only index for real Ollama embeddings (768D)
 OllamaClient        HTTP client → /api/embeddings + /api/generate
 ```

@@ -15,6 +15,7 @@
 #include <functional>
 #include <fstream>
 #include <climits>
+#include <cstdlib>
 
 static const int DIMS = 16;   // demo vectors
 // Doc embeddings dimension is determined at runtime from Ollama's model output
@@ -615,7 +616,7 @@ public:
     std::vector<float> embed(const std::string& text) {
         httplib::Client cli(host, port);
         cli.set_connection_timeout(3, 0);
-        cli.set_read_timeout(30, 0);
+        cli.set_read_timeout(120, 0);
         std::string body = "{\"model\":\"" + embedModel + "\",\"prompt\":\"" + esc(text) + "\"}";
         auto res = cli.Post("/api/embeddings", body, "application/json");
         if (!res || res->status != 200) return {};
@@ -626,7 +627,7 @@ public:
     std::string generate(const std::string& prompt) {
         httplib::Client cli(host, port);
         cli.set_connection_timeout(3, 0);
-        cli.set_read_timeout(180, 0);   // LLMs can be slow
+        cli.set_read_timeout(300, 0);   // LLMs can be slow
         std::string body = "{\"model\":\"" + genModel + "\","
                            "\"prompt\":\"" + esc(prompt) + "\","
                            "\"stream\":false}";
@@ -766,13 +767,16 @@ void loadDemo(VectorDB& db) {
 int main() {
     VectorDB   db(DIMS);
     DocumentDB docDB;
-    OllamaClient ollama;
+
+    const char* envHost = std::getenv("OLLAMA_HOST");
+    std::string oHost = envHost ? envHost : "127.0.0.1";
+    OllamaClient ollama(oHost);
 
     loadDemo(db);
 
     // Check Ollama at startup (non-fatal)
     bool ollamaUp = ollama.isAvailable();
-    std::cout << "=== VectorDB Engine ===" << std::endl;
+    std::cout << "=== EmbedLab Engine ===" << std::endl;
     std::cout << "http://localhost:8080" << std::endl;
     std::cout << db.size() << " demo vectors | " << DIMS << " dims | HNSW+KD-Tree+BruteForce" << std::endl;
     std::cout << "Ollama: " << (ollamaUp ? "ONLINE" : "OFFLINE (install from ollama.com)") << std::endl;
